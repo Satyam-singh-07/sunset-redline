@@ -8,7 +8,7 @@
     />
     <meta name="theme-color" content="#191b29" />
     <title>Sunset Redline • Pacific Crest</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +73,7 @@
     <main id="game" data-phase="ready">
       <canvas
         id="world"
-        aria-label="Pacific Crest racing circuit. Press Enter or choose Start Race to begin."
+        aria-label="Pacific Crest racing circuit. Choose Easy, Medium or Hard, then press Enter to start."
       ></canvas>
       <div class="shade"></div>
       <header>
@@ -98,6 +98,11 @@
             <label id="timeLabel">TIME</label
             ><strong class="clock" id="timer">00:00.000</strong>
           </div>
+        </div>
+        <div id="levelInfo" role="status" hidden>
+          <span class="stripes" aria-hidden="true"></span>
+          <span id="levelName"></span>
+          <span id="levelTip"></span>
         </div>
       </header>
       <nav aria-label="Game controls">
@@ -147,15 +152,32 @@
         </div>
       </section>
       <div id="startPanel">
-        <button id="start" class="primary">
+        <section id="levelPicker" aria-labelledby="levelTitle">
+          <h2 id="levelTitle">Choose difficulty</h2>
+          <div class="levels">
+            <button id="easy" data-level="easy" aria-keyshortcuts="1">
+              <span class="stripes" aria-hidden="true"></span>Easy
+            </button>
+            <button id="medium" data-level="medium" aria-keyshortcuts="2">
+              <span class="stripes" aria-hidden="true"></span>Medium
+            </button>
+            <button id="hard" data-level="hard" aria-keyshortcuts="3">
+              <span class="stripes" aria-hidden="true"></span>Hard
+            </button>
+          </div>
+        </section>
+        <button id="start" class="primary" hidden>
           <svg><use href="#flag" /></svg><span id="startLabel">START RACE</span
           ><kbd
             ><svg><use href="#enter" /></svg
           ></kbd>
         </button>
-        <button id="modes">
-          <svg><use href="#switch" /></svg>Change mode
-        </button>
+        <div class="gridActions">
+          <button id="changeLevel" hidden>Change difficulty</button>
+          <button id="modes">
+            <svg><use href="#switch" /></svg>Change mode
+          </button>
+        </div>
       </div>
       <div id="hint" hidden>
         <span><kbd>W</kbd> Accelerate</span
@@ -197,6 +219,6 @@
     </main>
     <script src="car.js"></script>
     <script src="world.js"></script>
-    <script src="game.js"></script>
+    <script src="game.js?v=2"></script>
   </body>
 </html>

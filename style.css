@@ -150,3 +150,77 @@ main:not([data-phase="ready"]) :is(#instruments,#radar,header,#marker,nav button
 #hint kbd{font:inherit;background:#1718279c;border-radius:4px;border:1px solid #ffffffa6;padding:.24em .46em}
 @media(pointer:coarse),(max-width:720px){#hint{display:none}}
 @media(max-width:980px){#hint span:nth-child(n+3){display:none}}
+
+/* The three difficulty choices occupy the start button's space on the grid. */
+[data-level="easy"]{--accent:#69efb2;--bars:33%}
+[data-level="medium"]{--accent:#ffdf31;--bars:67%}
+[data-level="hard"]{--accent:#ff715b;--bars:100%}
+#levelTitle{
+ display:flex;align-items:center;gap:1em;margin:0 0 .8em;
+ font:clamp(12px,1.55vh,17px)/1 UI;letter-spacing:.15em;text-transform:uppercase;
+ white-space:nowrap;text-shadow:0 2px 5px #090919
+}
+#levelTitle::before,#levelTitle::after{content:'';height:1px;background:#fff7;flex:1}
+.levels{display:flex;justify-content:center;gap:clamp(7px,1vw,15px)}
+.levels button{
+ flex:1;gap:.6em;min-width:7.1em;height:2.7em;border-radius:5px;
+ background:linear-gradient(#2a2e42f5,#101322fa);border:1px solid #ffffff69;
+ border-bottom:3px solid var(--accent);box-shadow:0 5px 14px #090b224d;
+ font:clamp(16px,min(1.4vw,2.24vh),24px) Display;text-transform:uppercase;
+ letter-spacing:-.035em;transform:skew(-7deg);transition:transform .15s,background .15s
+}
+.stripes{
+ display:inline-block;flex:none;width:1.18em;height:.85em;transform:skew(-15deg);
+ background:linear-gradient(to right,var(--accent) var(--bars),#ffffff35 var(--bars));
+ mask:repeating-linear-gradient(90deg,#000 0 25%,transparent 25% 33.33%)
+}
+.levels button:hover,.levels button:focus-visible{
+ background:var(--accent);color:#111525;transform:skew(-7deg) translateY(-2px)
+}
+.levels button:is(:hover,:focus-visible) .stripes{background:linear-gradient(to right,#111525 var(--bars),#11152538 var(--bars))}
+.gridActions{display:flex;align-items:center;white-space:nowrap}
+#changeLevel{font-size:clamp(13px,1.67vh,17px);text-shadow:0 1px 5px #000;padding:0 1em;height:clamp(32px,4.65vh,54px)}
+#changeLevel:hover{color:var(--yellow)}
+#changeLevel:not([hidden])+#modes{position:relative;padding:0 1em}
+#changeLevel:not([hidden])+#modes::before{content:'';position:absolute;left:0;height:1em;width:1px;background:#fff7}
+#levelInfo{
+ display:flex;align-items:center;gap:.52em;margin-top:1.45vh;width:fit-content;
+ padding:.48em .85em .48em .72em;border-radius:5px;background:#101427bf;
+ font:clamp(13px,1.65vh,18px) UI;color:white
+}
+#levelName{color:var(--accent);font:1em Display;letter-spacing:.04em;text-transform:uppercase}
+#levelTip{font: .98em/1.25 Arial,sans-serif;border-left:1px solid #ffffff50;padding-left:.64em}
+@media (max-width:960px){
+ .levels button{font-size:clamp(14px,1.9vw,18px);min-width:6.7em;height:2.8em}
+ #changeLevel,#changeLevel:not([hidden])+#modes{font-size:13px;padding:0 .8em}
+}
+@media (max-aspect-ratio:11/10){
+ #levelInfo{max-width:min(92vw,380px);margin-top:1vh}
+ #levelTitle{letter-spacing:.09em;font-size:12px}
+ .levels{gap:7px}
+ .levels button{font-size:clamp(12px,3.65vw,16px);min-width:0;gap:.4em;min-height:44px}
+ #levelPicker{width:min(90vw,360px)}
+ #changeLevel,#changeLevel:not([hidden])+#modes{padding:0 .64em;font-size:12px}
+}
+@media (min-aspect-ratio:3/4) and (max-aspect-ratio:11/10){
+ main[data-phase="ready"]{--meter:min(22vw,23vh)}
+ #levelPicker{width:min(44vw,360px)}
+ .levels button{font-size:clamp(12px,1.9vw,16px)}
+ .levels .stripes{display:none}
+}
+@media (max-height:600px) and (min-aspect-ratio:11/10){
+ #levelTitle{font-size:11px;margin-bottom:.48em}
+ #startPanel{bottom:1vh;gap:.25vh}
+ .levels button{font-size:14px;min-width:6.6em;height:clamp(32px,8.7vh,43px)}
+ #changeLevel,#changeLevel:not([hidden])+#modes{font-size:12px;height:26px}
+ #levelInfo{font-size:12px;margin-top:1vh;max-width:42vw}
+}
+@media(max-height:440px) and (min-aspect-ratio:11/10){
+ #levelTitle{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #levelInfo{padding:.3em .55em}
+}
+@media(max-aspect-ratio:3/4) and (max-height:760px){
+ main[data-phase="ready"] :is(#instruments,#radar){bottom:calc(104px + 3vh)}
+ #levelInfo{font-size:12px;margin-top:.4vh}
+ #startPanel{bottom:1.6vh}
+}
