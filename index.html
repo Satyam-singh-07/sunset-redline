@@ -1,72 +1,202 @@
-<!-- <!doctype html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#191b29">
-<title>Sunset Redline • Pacific Crest</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
- <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3c5-5 10 4 17-1v12c-7 5-12-4-17 1" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M4 3q2-2 5-1v4q2 0 4 1v4l-4-1V6Q6 5 4 7zm9 0 4 .5V8l4-2v4l-4 2V8l-4-1zm0 8 4 1v4l-4-1zm-9 0q2-2 5-1v4q-3-1-5 1z"/></symbol>
- <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke-width="1.5"/><path d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
- <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
- <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
- <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
- <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.5m4 0h.5m4 0h.5m4 0h.5M5 12h.5m4 0h.5m4 0h.5m4 0h.5M8 15.5h8"/></symbol>
- <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
- <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 0 3 14h7L8 24l13-15h-8z" fill="currentColor" stroke="none"/></symbol>
- <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z"/><circle cx="12" cy="9" r="2.5"/></symbol>
- <symbol id="switch" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
- <symbol id="enter" viewBox="0 0 24 24"><path d="M20 5v9H4m5-5-5 5 5 5"/></symbol>
-</svg>
-<main id="game" data-phase="ready">
- <canvas id="world" aria-label="Pacific Crest racing circuit. Press Enter or choose Start Race to begin."></canvas>
- <div class="shade"></div>
- <header>
-  <div class="logo"><svg viewBox="0 0 58 42" aria-hidden="true"><path fill="currentColor" d="M19 18a19 19 0 0 1 38 0zm-7 3h45l-1 4H10zm-6 7h48l-3 4H4zm-4 7h45q-4 4-12 4H0z"/></svg><span>SUNSET<span>REDLINE</span></span></div>
-  <div class="metrics">
-   <div id="posBlock"><label>POSITION</label><strong><b id="pos">6</b><em> / 6</em></strong></div>
-   <div id="lapBlock"><label>LAP</label><strong><b id="lap">1</b><em id="lapTotal"> / 2</em></strong></div>
-   <div><label id="timeLabel">TIME</label><strong class="clock" id="timer">00:00.000</strong></div>
-  </div>
- </header>
- <nav aria-label="Game controls">
-  <button id="audio" aria-label="Mute sound (M)" title="Mute sound (M)"><svg><use href="#volume"/></svg></button>
-  <button id="cam" aria-label="Change camera (C)" title="Change camera (C)"><svg><use href="#camera"/></svg></button>
-  <button id="help" aria-label="Controls (H)" title="Controls (H)"><svg><use href="#keyboard"/></svg></button>
-  <button id="menu" aria-label="Pause and options (P)" title="Pause and options (P)"><svg><use href="#pause"/></svg></button>
- </nav>
- <div id="marker"><div id="meters">110<span> M</span></div><div id="cpName">CHECKPOINT</div><svg viewBox="0 0 32 16"><path d="M1 0 16 7 31 0 31 7 16 15 1 7Z"/></svg></div>
- <section id="radar"><canvas id="map" width="480" height="480"></canvas><div><svg><use href="#pin"/></svg>PACIFIC CREST</div></section>
- <section id="instruments">
-  <canvas id="dial" width="600" height="490"></canvas>
-  <div class="readout"><div id="speed"><span>00</span>0</div><div class="unit"><i id="gear">N</i> KM/H</div></div>
-  <div id="boost"><svg><use href="#bolt"/></svg><div><div id="fuel"></div></div></div>
- </section>
- <div id="startPanel">
-  <button id="start" class="primary"><svg><use href="#flag"/></svg><span id="startLabel">START RACE</span><kbd><svg><use href="#enter"/></svg></kbd></button>
-  <button id="modes"><svg><use href="#switch"/></svg>Change mode</button>
- </div>
- <div id="hint" hidden><span><kbd>W</kbd> Accelerate</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>SPACE</kbd> Drift</span><span><kbd>SHIFT</kbd> Nitro</span></div>
- <div id="count" role="status"></div>
- <div id="note" role="status" hidden></div>
- <div id="pedals">
-   <div><button data-key="ArrowLeft" aria-label="Steer left">❮</button><button data-key="ArrowRight" aria-label="Steer right">❯</button></div>
-   <div><button data-key="ShiftLeft" aria-label="Nitro"><svg><use href="#bolt"/></svg></button><button data-key="Space">DRIFT</button><button data-key="ArrowDown">BRAKE</button><button data-key="ArrowUp">GAS</button></div>
- </div>
- <div id="overlay" hidden>
-  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="title">
-   <button id="close" aria-label="Close"><svg><use href="#close"/></svg></button>
-   <div class="eyebrow"><svg><use href="#flag"/></svg> PACIFIC CREST</div>
-   <h1 id="title"></h1>
-   <div id="content"></div>
-  </section>
- </div>
-</main>
-<script src="car.js"></script>
-<script src="world.js"></script>
-<script src="game.js"></script>
-</body>
-</html> -->
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no"
+    />
+    <meta name="theme-color" content="#191b29" />
+    <title>Sunset Redline • Pacific Crest</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="flag" viewBox="0 0 24 24">
+        <path
+          d="M4 22V3c5-5 10 4 17-1v12c-7 5-12-4-17 1"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          fill="currentColor"
+          d="M4 3q2-2 5-1v4q2 0 4 1v4l-4-1V6Q6 5 4 7zm9 0 4 .5V8l4-2v4l-4 2V8l-4-1zm0 8 4 1v4l-4-1zm-9 0q2-2 5-1v4q-3-1-5 1z"
+        />
+      </symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path
+          d="M3 9h4l5-4v14l-5-4H3z"
+          fill="currentColor"
+          stroke-width="1.5"
+        />
+        <path d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+        <path d="m16 10 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="camera" viewBox="0 0 24 24">
+        <path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z" />
+        <circle cx="12" cy="13" r="4" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="keyboard" viewBox="0 0 24 24">
+        <rect x="1" y="5" width="22" height="14" rx="2" />
+        <path
+          d="M5 9h.5m4 0h.5m4 0h.5m4 0h.5M5 12h.5m4 0h.5m4 0h.5m4 0h.5M8 15.5h8"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="M5 5l14 14M19 5 5 19" />
+      </symbol>
+      <symbol id="bolt" viewBox="0 0 24 24">
+        <path
+          d="M14 0 3 14h7L8 24l13-15h-8z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z" />
+        <circle cx="12" cy="9" r="2.5" />
+      </symbol>
+      <symbol id="switch" viewBox="0 0 24 24">
+        <path d="M3 7h17l-4-4m5 14H4l4 4" />
+      </symbol>
+      <symbol id="enter" viewBox="0 0 24 24">
+        <path d="M20 5v9H4m5-5-5 5 5 5" />
+      </symbol>
+    </svg>
+    <main id="game" data-phase="ready">
+      <canvas
+        id="world"
+        aria-label="Pacific Crest racing circuit. Press Enter or choose Start Race to begin."
+      ></canvas>
+      <div class="shade"></div>
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 58 42" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M19 18a19 19 0 0 1 38 0zm-7 3h45l-1 4H10zm-6 7h48l-3 4H4zm-4 7h45q-4 4-12 4H0z"
+            /></svg
+          ><span>SUNSET<span>REDLINE</span></span>
+        </div>
+        <div class="metrics">
+          <div id="posBlock">
+            <label>POSITION</label
+            ><strong><b id="pos">6</b><em> / 6</em></strong>
+          </div>
+          <div id="lapBlock">
+            <label>LAP</label
+            ><strong><b id="lap">1</b><em id="lapTotal"> / 2</em></strong>
+          </div>
+          <div>
+            <label id="timeLabel">TIME</label
+            ><strong class="clock" id="timer">00:00.000</strong>
+          </div>
+        </div>
+      </header>
+      <nav aria-label="Game controls">
+        <button id="audio" aria-label="Mute sound (M)" title="Mute sound (M)">
+          <svg><use href="#volume" /></svg>
+        </button>
+        <button
+          id="cam"
+          aria-label="Change camera (C)"
+          title="Change camera (C)"
+        >
+          <svg><use href="#camera" /></svg>
+        </button>
+        <button id="help" aria-label="Controls (H)" title="Controls (H)">
+          <svg><use href="#keyboard" /></svg>
+        </button>
+        <button
+          id="menu"
+          aria-label="Pause and options (P)"
+          title="Pause and options (P)"
+        >
+          <svg><use href="#pause" /></svg>
+        </button>
+      </nav>
+      <div id="marker">
+        <div id="meters">110<span> M</span></div>
+        <div id="cpName">CHECKPOINT</div>
+        <svg viewBox="0 0 32 16">
+          <path d="M1 0 16 7 31 0 31 7 16 15 1 7Z" />
+        </svg>
+      </div>
+      <section id="radar">
+        <canvas id="map" width="480" height="480"></canvas>
+        <div>
+          <svg><use href="#pin" /></svg>PACIFIC CREST
+        </div>
+      </section>
+      <section id="instruments">
+        <canvas id="dial" width="600" height="490"></canvas>
+        <div class="readout">
+          <div id="speed"><span>00</span>0</div>
+          <div class="unit"><i id="gear">N</i> KM/H</div>
+        </div>
+        <div id="boost">
+          <svg><use href="#bolt" /></svg>
+          <div><div id="fuel"></div></div>
+        </div>
+      </section>
+      <div id="startPanel">
+        <button id="start" class="primary">
+          <svg><use href="#flag" /></svg><span id="startLabel">START RACE</span
+          ><kbd
+            ><svg><use href="#enter" /></svg
+          ></kbd>
+        </button>
+        <button id="modes">
+          <svg><use href="#switch" /></svg>Change mode
+        </button>
+      </div>
+      <div id="hint" hidden>
+        <span><kbd>W</kbd> Accelerate</span
+        ><span><kbd>A</kbd><kbd>D</kbd> Steer</span
+        ><span><kbd>SPACE</kbd> Drift</span><span><kbd>SHIFT</kbd> Nitro</span>
+      </div>
+      <div id="count" role="status"></div>
+      <div id="note" role="status" hidden></div>
+      <div id="pedals">
+        <div>
+          <button data-key="ArrowLeft" aria-label="Steer left">❮</button
+          ><button data-key="ArrowRight" aria-label="Steer right">❯</button>
+        </div>
+        <div>
+          <button data-key="ShiftLeft" aria-label="Nitro">
+            <svg><use href="#bolt" /></svg></button
+          ><button data-key="Space">DRIFT</button
+          ><button data-key="ArrowDown">BRAKE</button
+          ><button data-key="ArrowUp">GAS</button>
+        </div>
+      </div>
+      <div id="overlay" hidden>
+        <section
+          id="dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="title"
+        >
+          <button id="close" aria-label="Close">
+            <svg><use href="#close" /></svg>
+          </button>
+          <div class="eyebrow">
+            <svg><use href="#flag" /></svg> PACIFIC CREST
+          </div>
+          <h1 id="title"></h1>
+          <div id="content"></div>
+        </section>
+      </div>
+    </main>
+    <script src="car.js"></script>
+    <script src="world.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
